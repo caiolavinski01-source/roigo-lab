@@ -63,12 +63,12 @@ export function TypedWord({
     const tick = () => {
       step++
       paint()
-      if (step < len) later(tick, 70 + Math.random() * 40)
+      if (step < len) later(tick, 36 + Math.random() * 18)
       else
         later(() => {
           word.style.clipPath = ""
           setState("done")
-        }, 600)
+        }, 250)
     }
 
     const start = () => {
@@ -77,7 +77,7 @@ export function TypedWord({
       later(() => {
         setState("typing")
         tick()
-      }, 650)
+      }, 180)
     }
 
     const onResize = () => {
@@ -94,8 +94,8 @@ export function TypedWord({
       started = true
       start()
     }
-    document.fonts?.ready.then(() => later(go, 250))
-    later(go, 1600)
+    document.fonts?.ready.then(go)
+    later(go, 700)
 
     return () => {
       cancelled = true

@@ -9,15 +9,15 @@ import { cn } from "@/lib/utils"
 
 const list: Variants = {
   hidden: {},
-  shown: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+  shown: { transition: { staggerChildren: 0.06, delayChildren: 0.03 } },
 }
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 14 },
   shown: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
 }
 
@@ -88,7 +88,7 @@ export function ServicesCarousel({
         variants={list}
         initial="hidden"
         whileInView="shown"
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 0.1 }}
         aria-label="Frentes de serviço"
         className="flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto overscroll-x-contain px-5 pt-2 pb-3 [scrollbar-width:none] sm:scroll-px-8 sm:px-8 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-8 xl:gap-5 [&::-webkit-scrollbar]:hidden"
       >

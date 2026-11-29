@@ -862,6 +862,25 @@ export function WarpCarousel({
     const wrap = wrapRef.current
     const canvas = canvasRef.current
     if (!wrap || !canvas) return
+
+    // WebGL, shader e imagens só quando o carrossel se aproxima da tela: não disputam o carregamento inicial
+    let teardown: (() => void) | undefined
+    const near = new IntersectionObserver(
+      (ents) => {
+        if (!ents.some((e) => e.isIntersecting)) return
+        near.disconnect()
+        teardown = init()
+      },
+      { rootMargin: "600px 0px" }
+    )
+    near.observe(wrap)
+    return () => {
+      near.disconnect()
+      teardown?.()
+    }
+
+    function init(): () => void {
+    if (!wrap || !canvas) return () => {}
     let gls: GLState | null = createGL(canvas)
     let ctx2d: CanvasRenderingContext2D | null = null
     if (!gls) ctx2d = canvas.getContext("2d")
@@ -873,10 +892,30 @@ export function WarpCarousel({
     const glowOverride = glow ? parseColor(glow) : null
     const glowCols = list.map((c) => glowOverride || parseColor(c.glow || "#be01fd"))
 
-    // imagens carregam de forma assíncrona; cada uma força uma repintura ao concluir
-    const images = list.map((card) => {
+    // cada imagem que chega repinta só o próprio card e a sua camada da textura;
+    // os mipmaps são refeitos uma vez, depois que as cargas se acalmam
+    let mipTimer = 0
+    const updateLayer = (i: number) => {
+      const cv = cardCanvases[i]
+      if (disposed || !cv) return
+      paintProjectCard(cv, list[i], images[i], font)
+      if (gls) {
+        const { gl, tex } = gls
+        gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex)
+        gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, cv.width, cv.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, cv)
+        window.clearTimeout(mipTimer)
+        mipTimer = window.setTimeout(() => {
+          if (disposed || !gls) return
+          gls.gl.bindTexture(gls.gl.TEXTURE_2D_ARRAY, gls.tex)
+          gls.gl.generateMipmap(gls.gl.TEXTURE_2D_ARRAY)
+          handles.current.draw()
+        }, 150)
+      }
+      handles.current.draw()
+    }
+    const images = list.map((card, i) => {
       const img = getImage(card.image)
-      if (!img.complete) img.addEventListener("load", () => handles.current.repaint?.(), { once: true })
+      if (!img.complete) img.addEventListener("load", () => updateLayer(i), { once: true })
       return img
     })
 
@@ -1092,6 +1131,7 @@ export function WarpCarousel({
     kick()
     return () => {
       disposed = true
+      window.clearTimeout(mipTimer)
       if (raf) cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
@@ -1103,6 +1143,7 @@ export function WarpCarousel({
         gls.gl.deleteTexture(gls.tex)
         gls.gl.deleteProgram(gls.prog)
       }
+    }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [list, background, glow, warp, font, N])

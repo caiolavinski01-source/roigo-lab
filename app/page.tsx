@@ -2,6 +2,7 @@ import { SiteAtmosphere } from "@/components/layout/site-atmosphere"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { CtaSection } from "@/components/sections/cta-section"
+import { DifferentialsSection } from "@/components/sections/differentials-section"
 import { FaqSection } from "@/components/sections/faq-section"
 import { HeroSection } from "@/components/sections/hero-section"
 import { ProcessSection } from "@/components/sections/process-section"
@@ -26,6 +27,7 @@ export default function Page() {
           <ServicesSection />
           <ProjectsSection />
           <ProcessSection />
+          <DifferentialsSection />
           <StrategySection />
           <FaqSection />
           <CtaSection />

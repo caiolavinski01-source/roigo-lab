@@ -118,6 +118,25 @@ export const processSteps = [
   },
 ] as const
 
+export const differentials = {
+  title: "Cada empresa tem seus desafios.",
+  accent: "Nossa estratégia começa entendendo os seus.",
+  support:
+    "Não acreditamos em fórmulas prontas. Acreditamos em entender, planejar e construir junto.",
+  items: [
+    { title: "Diagnóstico real", text: "Entender os gargalos antes de propor soluções." },
+    { title: "Parceria próxima", text: "Pensar e construir junto com o cliente." },
+    {
+      title: "Estratégia personalizada",
+      text: "Nada de soluções prontas. Cada negócio exige um caminho.",
+    },
+    {
+      title: "Visão integrada",
+      text: "Marketing conectado aos processos comerciais e às vendas.",
+    },
+  ],
+} as const
+
 export const pillars = [
   {
     label: "Tráfego Pago",

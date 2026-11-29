@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Identidade RoiGo */
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-ink: var(--ink);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tema claro mantido para componentes shadcn; o site força o tema escuro. */
+:root {
+  --radius: 0.625rem;
+  --brand: #be01fd;
+  --brand-deep: #5a0c93;
+  --ink: #0a0a0a;
+  --background: oklch(0.985 0.004 300);
+  --foreground: oklch(0.18 0.02 295);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 295);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 295);
+  --primary: oklch(0.53 0.24 293);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.95 0.015 300);
+  --secondary-foreground: oklch(0.25 0.03 295);
+  --muted: oklch(0.955 0.01 300);
+  --muted-foreground: oklch(0.5 0.02 295);
+  --accent: oklch(0.94 0.03 300);
+  --accent-foreground: oklch(0.3 0.08 293);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.012 300);
+  --input: oklch(0.9 0.012 300);
+  --ring: oklch(0.6 0.2 293);
+}
+
+/* Tema RoiGo: preto #0A0A0A, branco e roxo elétrico #BE01FD */
+.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #0c0b0e;
+  --card-foreground: #ffffff;
+  --popover: #0d0a10;
+  --popover-foreground: #ffffff;
+  --primary: #be01fd;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.22 0.02 300);
+  --secondary-foreground: #ffffff;
+  --muted: oklch(0.2 0.012 300);
+  --muted-foreground: rgb(255 255 255 / 0.62);
+  --accent: oklch(0.24 0.05 300);
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgb(255 255 255 / 0.08);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #be01fd;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: rgb(190 1 253 / 0.35);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* Âncoras dos cards de serviço (links do rodapé) abaixo do menu fixo */
+  [id^="servico-"] {
+    scroll-margin-top: 7rem;
+  }
+}
+
+@layer components {
+  /* Degradê de destaque dos títulos: tons nas pontas, realce claro no centro */
+  .text-brand-gradient {
+    background: linear-gradient(
+      90deg,
+      #8a1fd6 0%,
+      #a41bf2 22%,
+      #be01fd 40%,
+      #e6c6ff 52%,
+      #be01fd 64%,
+      #a41bf2 82%,
+      #8a1fd6 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--brand);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding-bottom: 0.06em;
+  }
+}
+
+@layer utilities {
+  /* Entrada suave usada na primeira dobra (CSS puro, sem JS) */
+  .animate-rise {
+    animation: rise 0.9s var(--ease-brand) both;
+    animation-delay: var(--delay, 0s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-rise {
+      animation: none;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

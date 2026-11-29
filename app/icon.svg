@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-label="Símbolo RoiGo em círculo roxo">
+  <defs>
+    <radialGradient id="roigoGradient" cx="31%" cy="24%" r="82%">
+      <stop offset="0%" stop-color="#B20BFA"/>
+      <stop offset="38%" stop-color="#7900E8"/>
+      <stop offset="72%" stop-color="#3D079F"/>
+      <stop offset="100%" stop-color="#190044"/>
+    </radialGradient>
+  </defs>
+  <circle cx="620.2" cy="632.4" r="580" fill="url(#roigoGradient)"/>
+  <g fill="#FFFFFF">
+    <path d="M 760,263 L 768,296 L 771,299 L 770,304 L 782,361 L 786,405 L 786,442 L 783,478 L 775,521 L 760,564 L 743,597 L 707,645 L 657,689 L 596,724 L 504,760 L 462,780 L 425,803 L 385,836 L 353,873 L 330,910 L 312,950 L 296,1007 L 315,982 L 349,948 L 388,919 L 421,901 L 455,887 L 492,876 L 638,843 L 676,827 L 728,792 L 751,771 L 786,730 L 816,684 L 835,647 L 854,597 L 862,565 L 869,509 L 869,466 L 959,465 Z"/><path d="M 739,352 L 722,386 L 697,423 L 645,477 L 586,518 L 492,567 L 445,596 L 406,627 L 368,667 L 338,711 L 314,763 L 299,817 L 292,889 L 305,861 L 327,825 L 347,800 L 380,768 L 412,744 L 446,723 L 548,675 L 599,647 L 644,613 L 677,579 L 707,536 L 721,508 L 732,477 L 738,450 L 742,409 Z"/><path d="M 870,672 L 837,738 L 807,781 L 770,820 L 720,854 L 728,877 L 744,906 L 763,931 L 788,956 L 828,984 L 870,1001 Z"/>
+  </g>
+</svg>

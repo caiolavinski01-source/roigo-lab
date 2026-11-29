@@ -1,0 +1,147 @@
+/* Selo orbital: núcleo branco com o símbolo, órbita pontilhada e partículas. */
+.root {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  contain: layout paint;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ring {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  animation: spin 60s linear infinite;
+}
+
+.ring circle {
+  fill: #fff;
+}
+
+.twinkle {
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+
+.particle {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  transform: rotate(var(--phase));
+  animation: spin var(--dur) linear infinite;
+}
+
+.ccw {
+  animation-direction: reverse;
+}
+
+.halo {
+  opacity: 0.35;
+  filter: blur(2.4px);
+  animation: shine 3.6s ease-in-out infinite;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(190 1 253 / 0.3),
+    rgb(119 23 181 / 0.14) 55%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  aspect-ratio: 1 / 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.7),
+    0 0 18px -2px rgb(255 255 255 / 0.35),
+    0 0 34px -4px rgb(119 23 181 / 0.85);
+  animation: float 6s ease-in-out infinite;
+}
+
+.core svg {
+  display: block;
+  width: 54%;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(var(--phase, 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--phase, 0deg) + 360deg));
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    fill-opacity: 0.2;
+  }
+  50% {
+    fill-opacity: 0.85;
+  }
+}
+@keyframes shine {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    scale: 0.96;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.04;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(-1.5%);
+  }
+  50% {
+    transform: translateY(1.5%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .twinkle,
+  .particle,
+  .halo,
+  .glow,
+  .core {
+    animation: none;
+  }
+}

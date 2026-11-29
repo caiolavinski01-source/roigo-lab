@@ -1,0 +1,256 @@
+/* =========================================================
+   Dobra 5 — fluxo entre os três pilares
+   Um pulso de luz percorre a ligação 1 → 2 → 3; cada nó acende
+   quando o pulso chega (ciclo --period, nós em 0%, 45% e 90%).
+   ========================================================= */
+
+.stage {
+  --period: 4.8s;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.025) 0%, transparent 30%),
+    linear-gradient(180deg, #0b0a0e 0%, #060508 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* grade de pontos, visível só no centro */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+      circle at 1px 1px,
+      rgb(255 255 255 / 0.13) 1px,
+      transparent 1.5px
+    )
+    0 0 / 22px 22px;
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000 0%, transparent 100%);
+}
+
+/* luz violeta concentrada atrás do pilar central */
+.stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  z-index: -1;
+  width: min(720px, 90%);
+  height: 60%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(150 26 240 / 0.22),
+    rgb(90 14 170 / 0.06) 60%,
+    transparent
+  );
+  filter: blur(40px);
+}
+
+/* ---------- Nó ---------- */
+.node {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 32%,
+    #1e0b2d 0%,
+    #0b0710 62%,
+    #070509 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 0 0 7px rgb(190 1 253 / 0.035);
+}
+.node::before {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(214 130 255 / 0.22);
+}
+.halo {
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(190 1 253 / 0.45),
+    rgb(120 20 220 / 0.12) 55%,
+    transparent
+  );
+  opacity: 0.35;
+}
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #e6c6ff 40%, #be01fd 100%);
+  box-shadow: 0 0 10px 2px rgb(190 1 253 / 0.55);
+}
+
+/* ---------- Ligação entre nós ---------- */
+/* celular/tablet: vertical, saindo da base do nó até o próximo */
+.link {
+  position: absolute;
+  left: 31.5px;
+  top: 72px;
+  bottom: -32px;
+  width: 1px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgb(214 130 255 / 0.35),
+    rgb(255 255 255 / 0.08)
+  );
+}
+.comet {
+  position: absolute;
+  inset: 0;
+}
+.comet::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 3px;
+  height: 64px;
+  translate: 0 -100%;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgb(214 130 255 / 0.9),
+    #fff
+  );
+  box-shadow: 0 0 10px rgb(190 1 253 / 0.8);
+}
+
+@media (min-width: 1024px) {
+  .node {
+    width: 80px;
+    height: 80px;
+  }
+  .core {
+    width: 10px;
+    height: 10px;
+  }
+  /* desktop: horizontal, do nó até o nó da coluna seguinte */
+  .link {
+    left: calc(50% + 52px);
+    right: calc(-50% + 52px);
+    top: 40px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgb(214 130 255 / 0.35),
+      rgb(255 255 255 / 0.08) 50%,
+      rgb(214 130 255 / 0.35)
+    );
+  }
+  .comet::before {
+    left: 0;
+    top: -1px;
+    width: 72px;
+    height: 3px;
+    translate: -100% 0;
+    background: linear-gradient(90deg, transparent, rgb(214 130 255 / 0.9), #fff);
+  }
+}
+
+/* ---------- Movimento (só com a seção na tela) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .live .comet {
+    animation: flowY var(--period) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .live .halo {
+    animation: arrive var(--period) ease-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .live .core {
+    animation: coreArrive var(--period) ease-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @media (min-width: 1024px) {
+    .live .comet {
+      animation-name: flowX;
+    }
+  }
+}
+
+/* cada ligação é percorrida em 45% do ciclo */
+@keyframes flowY {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(calc(100% + 64px));
+    opacity: 1;
+  }
+  46%,
+  100% {
+    transform: translateY(calc(100% + 64px));
+    opacity: 0;
+  }
+}
+@keyframes flowX {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(calc(100% + 72px));
+    opacity: 1;
+  }
+  46%,
+  100% {
+    transform: translateX(calc(100% + 72px));
+    opacity: 0;
+  }
+}
+@keyframes coreArrive {
+  0% {
+    scale: 1.6;
+    box-shadow: 0 0 18px 5px rgb(190 1 253 / 0.8);
+  }
+  22%,
+  100% {
+    scale: 1;
+    box-shadow: 0 0 10px 2px rgb(190 1 253 / 0.55);
+  }
+}
+@keyframes arrive {
+  0% {
+    opacity: 1;
+    scale: 1.25;
+  }
+  22%,
+  100% {
+    opacity: 0.35;
+    scale: 1;
+  }
+}

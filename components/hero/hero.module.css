@@ -1,0 +1,455 @@
+/* =========================================================
+   Primeira dobra — fundo, arco luminoso, fileira curva e "Descubra"
+   ========================================================= */
+
+/* ---------- Fundo ---------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+
+/* Transição suave para o preto da próxima dobra */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 72%, #0a0a0a 100%);
+}
+
+/* Feixes laterais: barras inclinadas e bem desfocadas */
+.beam {
+  position: absolute;
+  top: 0;
+  width: 150px;
+  border-radius: 100px;
+  background: linear-gradient(to top, transparent 5%, #a32aff 170%);
+  opacity: 0.8;
+}
+.beamLeft {
+  left: -10px;
+  height: 860px;
+  transform: translate(-40px, -300px) rotate(-25deg);
+  filter: blur(80px);
+}
+.beamRight {
+  right: 0;
+  height: 1200px;
+  transform: translate(40px, -400px) rotate(-25deg);
+  filter: blur(120px);
+}
+
+/* Pontos luminosos: um elemento de 1px com box-shadows */
+.stars,
+.starsBright {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+}
+.starsBright {
+  width: 2px;
+  height: 2px;
+}
+
+/* Arco: topo de uma grande esfera preta com borda iluminada */
+.arc {
+  --d: clamp(1000px, 138vw, 2150px);
+  --y: clamp(124px, 16vh, 168px);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(1075px, 100%);
+  height: 100%;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 1%,
+    #000 24%,
+    #000 76%,
+    transparent 99%
+  );
+}
+
+.arcGlow {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--y) - 150px);
+  width: 70%;
+  height: 300px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 68%,
+    rgb(164 40 255 / 0.9) 0%,
+    rgb(130 24 236 / 0.5) 40%,
+    transparent 72%
+  );
+  filter: blur(16px);
+  opacity: 0.75;
+  animation: arcPulse 9s ease-in-out infinite;
+}
+.arcGlow::before {
+  content: "";
+  position: absolute;
+  inset: -40% -26% -10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    50% 50% at 50% 62%,
+    rgb(132 28 236 / 0.42) 0%,
+    rgb(104 18 210 / 0.16) 48%,
+    transparent 74%
+  );
+  filter: blur(30px);
+}
+
+.sphere {
+  position: absolute;
+  left: 50%;
+  top: var(--y);
+  width: var(--d);
+  height: var(--d);
+  margin-left: calc(var(--d) / -2);
+  border-radius: 50%;
+  background: #000;
+  box-shadow:
+    0 -1.5px 0 0 rgb(244 230 255 / 0.95),
+    0 -5px 14px 0 rgb(204 122 255 / 0.9),
+    0 -16px 36px 0 rgb(164 46 255 / 0.85),
+    0 -38px 90px 2px rgb(142 30 246 / 0.6),
+    0 -70px 160px 8px rgb(112 20 222 / 0.26);
+}
+
+@keyframes arcPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateX(-50%) scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(-50%) scale(1.04);
+  }
+}
+
+@media (max-width: 767px) {
+  .arc {
+    --y: 128px;
+  }
+  .beam {
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Fileira curva dos serviços ---------- */
+.stage {
+  position: relative;
+  height: 88px;
+  perspective: 1100px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 20%,
+    #000 80%,
+    transparent 100%
+  );
+}
+
+.stageGlow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  height: 120%;
+  transform: translate(-50%, -30%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(160 34 250 / 0.36),
+    rgb(120 20 226 / 0.12) 55%,
+    transparent 100%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+/* Sem JavaScript: os três tópicos ficam parados, lado a lado */
+.track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.live .track {
+  display: block;
+}
+.stage:not(.live) .copy {
+  display: none;
+}
+
+.chip {
+  --f: 1; /* foco: 1 no centro, 0 nas pontas */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 26px;
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      100% 120% at 50% 130%,
+      rgb(150 22 240 / 0.5),
+      rgb(80 10 135 / 0.18) 48%,
+      transparent 74%
+    ),
+    linear-gradient(180deg, #0f0915 0%, #09060d 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.05),
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 20px 40px -26px rgb(150 20 240 / calc(0.2 + 0.5 * var(--f)));
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: rgb(255 255 255 / calc(0.62 + 0.38 * var(--f)));
+  white-space: nowrap;
+}
+.live .chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin-top: -27px;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+/* Filete luminoso curto na base, mais vivo no centro */
+.chip::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 26%;
+  right: 26%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(214 120 255 / 0.85),
+    transparent
+  );
+  opacity: calc(0.25 + 0.75 * var(--f));
+}
+
+@media (max-width: 767px) {
+  .stage {
+    height: 80px;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+  }
+  .stageGlow {
+    width: 70%;
+  }
+  .chip {
+    height: 48px;
+    padding: 0 20px;
+    font-size: 13.5px;
+    border-radius: 14px;
+  }
+  .live .chip {
+    margin-top: -24px;
+  }
+  /* sem JS em telas estreitas: quebra em linhas em vez de estourar */
+  .stage:not(.live) {
+    height: auto;
+    mask-image: none;
+  }
+  .stage:not(.live) .track {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* ---------- Escrita progressiva de "Marketing" ---------- */
+.type {
+  position: relative;
+  display: inline-block;
+}
+.caret {
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  bottom: 0.1em;
+  width: 2px;
+  margin-left: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e6c6ff, #be01fd);
+  box-shadow: 0 0 10px rgb(190 1 253 / 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    left 0.07s linear,
+    opacity 0.6s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .type[data-state="pending"] .word,
+  .type[data-state="typing"] .word {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  .type[data-state="pending"] .caret,
+  .type[data-state="typing"] .caret {
+    opacity: 1;
+  }
+  .type[data-state="pending"] .caret {
+    animation: blink 1.05s steps(1, end) infinite;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Indicador "Descubra" ---------- */
+.discover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px 0 24px;
+  border-radius: 999px;
+  border: 1px solid #262428;
+  background: rgb(0 0 0 / 0.55);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #fff;
+  touch-action: manipulation;
+  transition: border-color 0.6s var(--ease-brand);
+}
+.discover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    62% 85% at 50% 125%,
+    rgb(150 30 240 / 0.5),
+    rgb(110 20 200 / 0.16) 55%,
+    transparent 78%
+  );
+  opacity: 0.75;
+  transition: filter 0.6s var(--ease-brand);
+}
+.discover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+      circle at 1.5px 1.5px,
+      rgb(214 150 255 / 0.9) 0.65px,
+      transparent 1.15px
+    )
+    0 0 / 4px 4px;
+  mask-image: radial-gradient(
+    58% 95% at 50% 118%,
+    #000 0%,
+    rgb(0 0 0 / 0.55) 45%,
+    transparent 76%
+  );
+  opacity: 0.5;
+}
+.discoverEdge {
+  position: absolute;
+  bottom: 0;
+  left: 26%;
+  right: 26%;
+  z-index: -1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(214 130 255 / 0.9),
+    transparent
+  );
+  box-shadow: 0 0 10px 1px rgb(190 1 253 / 0.4);
+  transition:
+    left 0.6s var(--ease-brand),
+    right 0.6s var(--ease-brand);
+}
+.discoverArrow {
+  animation: nudge 2.4s ease-in-out infinite;
+}
+
+@media (hover: hover) {
+  .discover:hover {
+    border-color: #3a3340;
+  }
+  .discover:hover::before {
+    filter: brightness(1.4);
+  }
+  .discover:hover .discoverEdge {
+    left: 16%;
+    right: 16%;
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+/* ---------- Selo orbital ---------- */
+.orbitDrop {
+  animation: orbitDrop 1.2s var(--ease-brand) 0.9s both;
+}
+@keyframes orbitDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcGlow,
+  .discoverArrow,
+  .orbitDrop {
+    animation: none;
+  }
+  .caret {
+    display: none;
+  }
+}

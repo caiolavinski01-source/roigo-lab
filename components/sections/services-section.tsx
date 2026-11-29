@@ -29,7 +29,12 @@ export function ServicesSection() {
           </h2>
         </Reveal>
 
-        <div className="mt-10 md:mt-14">
+        <div className="relative isolate mt-10 md:mt-14">
+          {/* luz roxa atrás do conjunto de cards: faixa no topo + ambiente amplo (eco suave da 3ª dobra) */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <span className="absolute -top-20 left-1/2 h-64 w-[min(1150px,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(190_1_253/0.26),rgb(150_20_240/0.08)_55%,transparent)] blur-[40px]" />
+            <span className="absolute -inset-x-[3%] top-[4%] -bottom-[6%] rounded-[40%] bg-[radial-gradient(ellipse_at_50%_22%,rgb(190_1_253/0.15),rgb(120_20_220/0.05)_48%,transparent_76%)] blur-[50px]" />
+          </div>
           <ServicesCarousel labels={services.map((s) => s.label)}>
             {services.map((service, index) => (
               <ServiceCard key={service.id} service={service} index={index} />

@@ -5,14 +5,15 @@ export type NavItem = {
   href: string
 }
 
-/** Âncoras ainda sem seção (#sobre, #portfolio, #contato) serão ligadas nas próximas dobras. */
+/** Ordem por prioridade de conversão (não segue a ordem das dobras). */
 export const navigation: NavItem[] = [
   { label: "Serviços", href: "#servicos" },
+  { label: "Diferenciais", href: "#diferenciais" },
   { label: "Sobre", href: "#sobre" },
   { label: "Portfólio", href: "#portfolio" },
 ]
 
-export const contactCta: NavItem = { label: "Contato", href: "#contato" }
+export const contactCta: NavItem = { label: "Entrar em contato", href: "#contato" }
 
 export const hero = {
   titleLead: "Assessoria em",

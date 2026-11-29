@@ -22,7 +22,7 @@ export function ProjectsSection() {
           subtitle="Estratégia e execução aplicadas a diferentes negócios."
           align="split"
         />
-        <div className="mt-10 px-5 sm:px-8 md:mt-14">
+        <div className="mt-8 sm:px-8 md:mt-14">
           <ProjectsWarpShowcase projects={projects} />
         </div>
       </div>

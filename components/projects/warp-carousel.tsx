@@ -466,13 +466,26 @@ vec3 stage(vec2 pu, float halfH, int base){
   return uBg - drop * pow(vec3(I), vec3(0.8, 1.6, 1.0)); // ls:keep (per-channel falloff exponents, not a colour)
 }
 
-vec3 render(vec2 pu, float halfH, int base){
+// zoom responsivo: o centro fica em escala 1:1 (card frontal grande) e a faixa
+// externa do palco (até |u| = 360, onde mora o flare) é comprimida na borda visível
+vec2 fitEdges(vec2 pu, float hw, out float kx){
+  kx = 1.0;
+  if (hw >= 360.0) return pu;
+  float u0 = min(232.0, 128.0 + 0.55 * (hw - 128.0));
+  float a = abs(pu.x);
+  if (a <= u0) return pu;
+  kx = (360.0 - u0) / max(hw - u0, 1.0);
+  return vec2(sign(pu.x) * (u0 + (a - u0) * kx), pu.y);
+}
+
+vec3 render(vec2 pu, float halfH, int base, float kx){
   // stages wider than native ratio simply run the outermost flare column on to the edge
   float au = min(abs(pu.x), 360.0);
   float px = 1.0 / uUnit;
+  float pxh = px * kx;
   vec3 bg = stage(pu, halfH, base);
   if (au < 236.0 || uWarp <= 0.0) {
-    vec4 c = scene(pu, px, px, base);
+    vec4 c = scene(pu, pxh, px, base);
     return c.rgb + (1.0 - c.a) * bg;
   }
   // flare zone: one lens sample per channel. The smear is a widened texture footprint, so it stays smooth
@@ -492,7 +505,7 @@ vec3 render(vec2 pu, float halfH, int base){
     float h = lensH(au) + off * smoothstep(289.8, 344.9, au);
     float h0 = lensH(au - 0.5) + off * smoothstep(289.8, 344.9, au - 0.5);
     float h1 = lensH(au + 0.5) + off * smoothstep(289.8, 344.9, au + 0.5);
-    float fx = px * max(abs(h1 - h0), 0.02) * blur;
+    float fx = pxh * max(abs(h1 - h0), 0.02) * blur;
     float S = S0 * (ch == 0 ? 1.0 + e : (ch == 1 ? 1.0 : 1.0 - e));
     vec4 c = scene(vec2(sg * h, pu.y / S), fx, px / S * fyb, base);
     c.rgb = min(c.rgb * gain, vec3(c.a));
@@ -505,8 +518,10 @@ void main(){
   vec2 fc = gl_FragCoord.xy;
   vec2 pu = (fc - 0.5 * uRes) / uUnit;
   float halfH = 0.5 * uRes.y / uUnit;
-  vec3 col = render(pu, halfH, 0);
-  if (uMix > 0.0) col = mix(col, render(pu, halfH, 4), uMix);
+  float kx;
+  vec2 pr = fitEdges(pu, 0.5 * uRes.x / uUnit, kx);
+  vec3 col = render(pr, halfH, 0, kx);
+  if (uMix > 0.0) col = mix(col, render(pr, halfH, 4, kx), uMix);
   outColor = vec4(col, 1.0);
 }`
 
@@ -702,6 +717,15 @@ function drawFallback(
 
 const mod = (a: number, n: number) => ((a % n) + n) % n
 
+/**
+ * Pixels por unidade de palco. O card frontal ocupa ~80% da largura no celular
+ * e ~46% no desktop; a altura limita a escala para sobrar espaço às faixas de luz.
+ */
+function stageUnit(cssW: number, w: number, h: number) {
+  const frac = Math.min(0.8, Math.max(0.46, 0.8 - (cssW - 390) * 0.0004))
+  return Math.min((frac * w) / CW, h / (CH * 1.3))
+}
+
 /** Cache de imagens entre montagens: evita redecodificar ao trocar de aba ou re-renderizar. */
 const imageCache = new Map<string, HTMLImageElement>()
 function getImage(src: string): HTMLImageElement {
@@ -878,8 +902,7 @@ export function WarpCarousel({
       H = Math.max(2, Math.round(r.height * dpr))
       if (canvas.width !== W) canvas.width = W
       if (canvas.height !== H) canvas.height = H
-      // the 720 unit stage fills the width; short, wide boxes shrink it so the cards always fit the height
-      unit = Math.min(W / 720, H / 440)
+      unit = stageUnit(r.width, W, H)
       const want = Math.min(1024, Math.max(256, Math.round(CW * unit * 1.25)))
       if (want !== texW) paintAll(want)
     }
@@ -1109,7 +1132,7 @@ export function WarpCarousel({
     const L = live.current
     if (L.mode !== "drag") return
     const r = wrapRef.current!.getBoundingClientRect()
-    const unitCss = Math.min(r.width / 720, r.height / 440)
+    const unitCss = stageUnit(r.width, r.width, r.height)
     const now = performance.now() / 1000
     const P = L.dragP - (e.clientX - L.dragX) / (unitCss * 300)
     const dt = Math.max(1 / 240, now - L.lastT)
@@ -1127,9 +1150,10 @@ export function WarpCarousel({
     if (!L.moved) {
       L.mode = "rest"
       const r = wrapRef.current!.getBoundingClientRect()
-      const u = (e.clientX - r.left - r.width / 2) / Math.min(r.width / 720, r.height / 440)
-      if (u > 168) request(lastIndex.current + 1)
-      else if (u < -168) request(lastIndex.current - 1)
+      // fora do card frontal = clique num vizinho
+      const u = (e.clientX - r.left - r.width / 2) / stageUnit(r.width, r.width, r.height)
+      if (u > CW / 2 + 4) request(lastIndex.current + 1)
+      else if (u < -(CW / 2 + 4)) request(lastIndex.current - 1)
       else openHref(list[mod(lastIndex.current, N)])
       return
     }

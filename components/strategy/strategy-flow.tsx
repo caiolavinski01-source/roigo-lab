@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef } from "react"
-import { motion, useInView, useReducedMotion } from "motion/react"
+import { motion, useInView } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -26,12 +26,11 @@ export function StrategyFlow({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { margin: "-15% 0px" })
-  const reduce = useReducedMotion()
 
   return (
     <motion.div
       ref={ref}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -41,7 +40,7 @@ export function StrategyFlow({
         {pillars.map((pillar, k) => (
           <motion.li
             key={pillar.label}
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{

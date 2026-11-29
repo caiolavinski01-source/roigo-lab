@@ -31,6 +31,10 @@
   --color-brand-deep: var(--brand-deep);
   --color-ink: var(--ink);
 
+  /* Acentos por serviço (badge da service-card) */
+  --color-service-orange: var(--service-orange);
+  --color-service-blue: var(--service-blue);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -45,6 +49,8 @@
   --radius: 0.625rem;
   --brand: #be01fd;
   --brand-deep: #5a0c93;
+  --service-orange: #ff8a3d;
+  --service-blue: #4d8fff;
   --ink: #0a0a0a;
   --background: oklch(0.985 0.004 300);
   --foreground: oklch(0.18 0.02 295);
@@ -154,6 +160,36 @@
       animation: none;
     }
   }
+
+  /* Flutuação sutil dos badges de benefícios nos cards de serviço */
+  .animate-badge-float {
+    animation: badge-float var(--dur, 4.8s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-badge-float {
+      animation: none;
+    }
+  }
+
+  /* Brilho lento de alguns pontos do fundo global (só opacidade: compositor) */
+  .animate-twinkle {
+    animation: twinkle 7s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-twinkle {
+      animation: none;
+    }
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes rise {
@@ -164,5 +200,15 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes badge-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--amp, 4px) * -1));
   }
 }

@@ -46,7 +46,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative bg-black">
+    <footer className="relative">
       <span
         aria-hidden="true"
         className="absolute top-0 left-1/2 h-px w-[min(1200px,92vw)] -translate-x-1/2 bg-linear-to-r from-transparent via-white/12 to-transparent"

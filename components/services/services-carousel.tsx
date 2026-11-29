@@ -1,7 +1,9 @@
 "use client"
 
 import { Children, useCallback, useEffect, useRef, useState } from "react"
-import { motion, useReducedMotion, type Variants } from "motion/react"
+import { motion, type Variants } from "motion/react"
+
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 
 import { cn } from "@/lib/utils"
 
@@ -32,7 +34,7 @@ export function ServicesCarousel({
 }) {
   const trackRef = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(0)
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
   const cards = Children.toArray(children)
 
   useEffect(() => {
@@ -84,7 +86,7 @@ export function ServicesCarousel({
       <motion.ul
         ref={trackRef}
         variants={list}
-        initial={reduce ? false : "hidden"}
+        initial="hidden"
         whileInView="shown"
         viewport={{ once: true, amount: 0.2 }}
         aria-label="Frentes de serviço"

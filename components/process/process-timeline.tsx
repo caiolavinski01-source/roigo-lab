@@ -4,11 +4,11 @@ import { useRef, useState } from "react"
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
 } from "motion/react"
 
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion"
 import { cn } from "@/lib/utils"
 
 type Step = { title: string; text: string }
@@ -19,7 +19,7 @@ type Step = { title: string; text: string }
  */
 export function ProcessTimeline({ steps }: { steps: readonly Step[] }) {
   const ref = useRef<HTMLOListElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 80%", "end 55%"],
@@ -64,7 +64,7 @@ export function ProcessTimeline({ steps }: { steps: readonly Step[] }) {
         return (
           <motion.li
             key={step.title}
-            initial={reduce ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.8, delay: k * 0.08, ease: [0.22, 1, 0.36, 1] }}

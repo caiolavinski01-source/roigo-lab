@@ -1,3 +1,4 @@
+import { SiteAtmosphere } from "@/components/layout/site-atmosphere"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { CtaSection } from "@/components/sections/cta-section"
@@ -18,16 +19,19 @@ export default function Page() {
         Pular para o conteúdo
       </a>
       <SiteHeader />
-      <main id="conteudo" tabIndex={-1} className="outline-none">
-        <HeroSection />
-        <ServicesSection />
-        <ProjectsSection />
-        <ProcessSection />
-        <StrategySection />
-        <FaqSection />
-        <CtaSection />
-      </main>
-      <SiteFooter />
+      <div className="relative isolate">
+        <SiteAtmosphere />
+        <main id="conteudo" tabIndex={-1} className="outline-none">
+          <HeroSection />
+          <ServicesSection />
+          <ProjectsSection />
+          <ProcessSection />
+          <StrategySection />
+          <FaqSection />
+          <CtaSection />
+        </main>
+        <SiteFooter />
+      </div>
     </>
   )
 }

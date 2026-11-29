@@ -8,7 +8,7 @@ export function StrategySection() {
     <section
       id="estrategia"
       aria-labelledby="estrategia-title"
-      className="relative isolate scroll-mt-6 overflow-hidden bg-black py-[clamp(88px,12vh,140px)]"
+      className="relative isolate scroll-mt-6 overflow-hidden py-[clamp(88px,12vh,140px)]"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <span className="absolute top-[45%] left-1/2 h-[70%] w-[min(1100px,96vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(120_22_210/0.14),rgb(80_14_150/0.04)_60%,transparent)] blur-[60px]" />

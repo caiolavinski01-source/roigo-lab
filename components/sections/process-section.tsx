@@ -8,7 +8,7 @@ export function ProcessSection() {
     <section
       id="sobre"
       aria-labelledby="sobre-title"
-      className="relative isolate scroll-mt-6 overflow-hidden bg-black py-[clamp(88px,12vh,140px)]"
+      className="relative isolate scroll-mt-6 overflow-hidden py-[clamp(88px,12vh,140px)]"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <span className="absolute top-0 left-1/2 h-px w-[min(1100px,90vw)] -translate-x-1/2 bg-linear-to-r from-transparent via-white/10 to-transparent" />

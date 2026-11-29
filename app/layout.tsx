@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google"
 
 import "./globals.css"
+import { MotionProvider } from "@/components/motion/motion-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 
 const fontSans = Inter({
@@ -55,7 +56,9 @@ export default function RootLayout({
     >
       <body>
         {/* A identidade RoiGo é escura: o tema fica fixo (a tecla "d" não alterna). */}
-        <ThemeProvider forcedTheme="dark">{children}</ThemeProvider>
+        <ThemeProvider forcedTheme="dark">
+          <MotionProvider>{children}</MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

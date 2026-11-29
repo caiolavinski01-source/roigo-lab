@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useReducedMotion } from "motion/react"
+import { motion } from "motion/react"
 
 /** Entrada suave ao entrar na tela (uma vez). Respeita movimento reduzido. */
 export function Reveal({
@@ -12,11 +12,10 @@ export function Reveal({
   className?: string
   delay?: number
 }) {
-  const reduce = useReducedMotion()
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}

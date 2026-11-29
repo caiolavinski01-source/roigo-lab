@@ -78,6 +78,8 @@ export const services: Service[] = [
 export type Project = {
   name: string
   image: string
+  /** Link do projeto publicado; opcional, deixe de fora quando não houver. */
+  href?: string
 }
 
 /** Portfólio real (mesma ordem e nomes da LP anterior). Imagens 1600×908. */

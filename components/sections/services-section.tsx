@@ -9,7 +9,7 @@ export function ServicesSection() {
     <section
       id="servicos"
       aria-labelledby="servicos-title"
-      className="relative isolate scroll-mt-6 overflow-hidden bg-[linear-gradient(180deg,#0a0a0a_0,#050307_180px,#000_420px)] py-[clamp(88px,13vh,150px)]"
+      className="relative isolate scroll-mt-6 overflow-hidden bg-[linear-gradient(180deg,#0a0a0a_0,transparent_420px)] py-[clamp(88px,13vh,150px)]"
     >
       {/* atmosfera discreta: continua a luz da primeira dobra */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">

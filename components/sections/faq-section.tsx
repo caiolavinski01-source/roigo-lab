@@ -12,7 +12,7 @@ export function FaqSection() {
     <section
       id="duvidas"
       aria-labelledby="duvidas-title"
-      className="relative isolate scroll-mt-6 bg-black py-[clamp(88px,12vh,140px)]"
+      className="relative isolate scroll-mt-6 py-[clamp(88px,12vh,140px)]"
     >
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">

@@ -10,7 +10,7 @@ export function CtaSection() {
     <section
       id="contato"
       aria-labelledby="contato-title"
-      className="relative isolate overflow-hidden bg-black pt-[clamp(96px,14vh,160px)] pb-[clamp(150px,22vh,220px)]"
+      className="relative isolate overflow-hidden pt-[clamp(96px,14vh,160px)] pb-[clamp(150px,22vh,220px)]"
     >
       <div className={styles.glow} aria-hidden="true">
         <span className={styles.halo} />

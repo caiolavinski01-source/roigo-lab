@@ -1,23 +1,6 @@
+import { starField } from "@/lib/star-field"
+
 import styles from "./hero.module.css"
-
-/** Pseudoaleatório determinístico para posicionar os pontos sempre iguais. */
-function seeded(seed: number) {
-  let s = seed
-  return () => {
-    s = (s * 16807) % 2147483647
-    return (s - 1) / 2147483646
-  }
-}
-
-function starField(count: number, seed: number, min: number, max: number) {
-  const rand = seeded(seed)
-  return Array.from({ length: count }, () => {
-    const x = (rand() * 100).toFixed(1)
-    const y = (rand() * 100).toFixed(1)
-    const a = (min + rand() * (max - min)).toFixed(2)
-    return `${x}vw ${y}vh 0 0 rgb(235 220 255 / ${a})`
-  }).join(",")
-}
 
 // Calculado uma vez no servidor; vira CSS estático.
 const SMALL_STARS = starField(46, 20241, 0.22, 0.52)

@@ -31,8 +31,8 @@ export function ProcessTimeline({ steps }: { steps: readonly Step[] }) {
   })
   const [reached, setReached] = useState(0)
 
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    // etapa k acende quando a linha chega ao seu ponto
+  useMotionValueEvent(progress, "change", (v) => {
+    // etapa k acende quando a linha (já suavizada) chega visualmente ao seu ponto
     const n = steps.filter((_, k) => v >= k / steps.length + 0.02).length
     setReached((prev) => (prev === n ? prev : n))
   })
@@ -47,14 +47,14 @@ export function ProcessTimeline({ steps }: { steps: readonly Step[] }) {
       {/* trilho + preenchimento: vertical (base) e horizontal (lg) */}
       <span
         aria-hidden="true"
-        className="absolute top-3 bottom-3 left-[calc(1.25rem+5px)] w-px bg-white/10 sm:left-[calc(2rem+5px)] lg:top-[113px] lg:right-8 lg:bottom-auto lg:left-[calc(2rem+5px)] lg:h-px lg:w-auto"
+        className="absolute top-3 bottom-3 left-[calc(1.25rem+5px)] w-px bg-white/12 sm:left-[calc(2rem+5px)] lg:top-[113px] lg:right-8 lg:bottom-auto lg:left-[calc(2rem+5px)] lg:h-px lg:w-auto"
       >
         <motion.span
-          className="absolute inset-0 origin-top bg-linear-to-b from-[#e6c6ff] via-brand to-[#8a1fd6] shadow-[0_0_12px_rgb(190_1_253/0.6)] lg:hidden"
+          className="absolute inset-0 origin-top bg-linear-to-b from-[#e6c6ff] via-brand to-[#9a2ae6] shadow-[0_0_8px_rgb(190_1_253/0.75),0_0_22px_rgb(190_1_253/0.25)] lg:hidden"
           style={{ scaleY: reduce ? 1 : progress }}
         />
         <motion.span
-          className="absolute inset-0 hidden origin-left bg-linear-to-r from-[#8a1fd6] via-brand to-[#e6c6ff] shadow-[0_0_12px_rgb(190_1_253/0.6)] lg:block"
+          className="absolute inset-0 hidden origin-left bg-linear-to-r from-[#9a2ae6] via-brand to-[#e6c6ff] shadow-[0_0_8px_rgb(190_1_253/0.75),0_0_22px_rgb(190_1_253/0.25)] lg:block"
           style={{ scaleX: reduce ? 1 : progress }}
         />
       </span>
@@ -80,8 +80,9 @@ export function ProcessTimeline({ steps }: { steps: readonly Step[] }) {
             <span
               aria-hidden="true"
               className={cn(
-                "block font-display text-[2.75rem] leading-none font-medium tracking-[-0.04em] text-transparent transition-[-webkit-text-stroke-color] duration-700 [-webkit-text-stroke:1px_rgb(255_255_255/0.18)] lg:text-[5.5rem]",
-                active && "[-webkit-text-stroke:1px_rgb(214_130_255/0.55)]"
+                "block font-display text-[2.75rem] leading-none font-medium tracking-[-0.04em] text-transparent transition-[-webkit-text-stroke-color,filter] duration-700 [-webkit-text-stroke:1.2px_rgb(255_255_255/0.26)] lg:text-[5.5rem]",
+                active &&
+                  "[-webkit-text-stroke:1.2px_rgb(220_150_255/0.72)] [filter:drop-shadow(0_0_14px_rgb(190_1_253/0.35))]"
               )}
             >
               {String(k + 1).padStart(2, "0")}
@@ -89,11 +90,11 @@ export function ProcessTimeline({ steps }: { steps: readonly Step[] }) {
 
             <Node active={active} className="mt-5 mb-7 hidden lg:block" />
 
-            <h3 className="mt-3 font-display text-xl leading-tight font-medium tracking-[-0.02em] text-white lg:mt-0 lg:text-[1.375rem]">
+            <h3 className="mt-3 font-display text-[1.3125rem] leading-tight font-semibold tracking-[-0.02em] text-white lg:mt-0 lg:text-[1.4375rem]">
               <span className="sr-only">{`Etapa ${k + 1}: `}</span>
               {step.title}
             </h3>
-            <p className="mt-2.5 max-w-[30ch] text-[0.9375rem] leading-relaxed text-pretty text-white/55">
+            <p className="mt-2.5 max-w-[30ch] text-[0.9375rem] leading-relaxed text-pretty text-white/70">
               {step.text}
             </p>
           </motion.li>
@@ -109,8 +110,8 @@ function Node({ active, className }: { active: boolean; className?: string }) {
       className={cn(
         "relative block size-[11px] rounded-full border transition-[background-color,border-color,box-shadow] duration-500",
         active
-          ? "border-[#e6c6ff] bg-brand shadow-[0_0_0_4px_rgb(190_1_253/0.15),0_0_14px_rgb(190_1_253/0.7)]"
-          : "border-white/25 bg-black",
+          ? "border-[#e6c6ff] bg-brand shadow-[0_0_0_4px_rgb(190_1_253/0.16),0_0_10px_rgb(190_1_253/0.8),0_0_26px_rgb(190_1_253/0.3)]"
+          : "border-white/30 bg-black",
         className
       )}
     />

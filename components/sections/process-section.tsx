@@ -8,7 +8,7 @@ export function ProcessSection() {
     <section
       id="sobre"
       aria-labelledby="sobre-title"
-      className="relative isolate scroll-mt-6 overflow-hidden py-[clamp(88px,12vh,140px)]"
+      className="relative isolate scroll-mt-6 overflow-hidden pt-[clamp(88px,12vh,140px)] pb-[clamp(64px,9vh,108px)]"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <span className="absolute top-0 left-1/2 h-px w-[min(1100px,90vw)] -translate-x-1/2 bg-linear-to-r from-transparent via-white/10 to-transparent" />
@@ -21,7 +21,12 @@ export function ProcessSection() {
           lead="Do planejamento à"
           accent="execução"
         />
-        <div className="mt-12 md:mt-16 lg:mt-20">
+        <div className="relative isolate mt-12 md:mt-16 lg:mt-20">
+          {/* luz difusa atrás da timeline, centrada na altura da linha no desktop */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/3 left-1/2 -z-10 h-[70%] w-[min(1100px,94%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(190_1_253/0.11),rgb(120_20_220/0.04)_55%,transparent)] blur-[50px] lg:top-[113px] lg:h-72"
+          />
           <ProcessTimeline steps={processSteps} />
         </div>
       </div>

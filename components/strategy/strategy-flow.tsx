@@ -5,9 +5,10 @@ import { motion, useInView } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
+import { logoTitle, PlatformLogoIcon, type PlatformLogo } from "./platform-logos"
 import styles from "./strategy-flow.module.css"
 
-type Pillar = { label: string; text: string }
+type Pillar = { label: string; text: string; logos?: readonly PlatformLogo[] }
 
 const PERIOD = 4.8 // s — mesmo valor de --period no CSS
 const STEP = PERIOD * 0.45 // tempo para o pulso ir de um nó ao seguinte
@@ -51,9 +52,26 @@ export function StrategyFlow({
             className="relative grid grid-cols-[64px_1fr] items-start gap-x-5 lg:flex lg:flex-col lg:items-center lg:px-6 lg:text-center"
             style={{ "--delay": `${(k * STEP).toFixed(2)}s` } as React.CSSProperties}
           >
-            <span aria-hidden="true" className={styles.node}>
-              <span className={styles.halo} />
-              <span className={styles.core} />
+            <span className={styles.nucleus}>
+              <span aria-hidden="true" className={styles.node}>
+                <span className={styles.halo} />
+                <span className={styles.core} />
+              </span>
+              {/* logos como satélites flutuando ao redor do núcleo, nunca dentro dele */}
+              {pillar.logos?.length ? (
+                <span role="img" aria-label={pillar.logos.map(logoTitle).join(", ")}>
+                  {pillar.logos.map((logo, s) => (
+                    <span
+                      key={logo}
+                      className={styles.sat}
+                      data-slot={s}
+                      style={{ "--sd": `${(-k * 1.7 - s * 2.3).toFixed(1)}s` } as React.CSSProperties}
+                    >
+                      <PlatformLogoIcon name={logo} />
+                    </span>
+                  ))}
+                </span>
+              ) : null}
             </span>
 
             {k < pillars.length - 1 && (

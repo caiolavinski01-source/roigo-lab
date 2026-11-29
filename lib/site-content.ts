@@ -141,14 +141,18 @@ export const pillars = [
   {
     label: "Tráfego Pago",
     text: "Atrair pessoas com potencial de interesse no negócio.",
+    logos: ["meta", "googleads"],
   },
   {
     label: "Sites e Landing Pages",
     text: "Transformar interesse em oportunidades por meio de experiências digitais bem construídas.",
+    // espaço reservado: logos desta frente entram quando forem definidos
+    logos: [],
   },
   {
     label: "Processos Comerciais",
     text: "Organizar o atendimento e melhorar o aproveitamento das oportunidades geradas.",
+    logos: ["whatsapp", "automation"],
   },
 ] as const
 

@@ -43,6 +43,20 @@ export function ProjectsWarpShowcase({ projects }: { projects: Project[] }) {
 
   return (
     <div>
+      {/* as imagens vivem num canvas WebGL: esta lista dá o equivalente em texto a leitores de tela e buscadores */}
+      <ul className="sr-only" aria-label="Lista de projetos">
+        {projects.map((p) => (
+          <li key={p.image}>
+            {p.href ? (
+              <a href={p.href} target="_blank" rel="noopener noreferrer">
+                Landing page {p.name} (abre em nova aba)
+              </a>
+            ) : (
+              `Landing page ${p.name}`
+            )}
+          </li>
+        ))}
+      </ul>
       <div className="relative">
         {/* proporção acompanha a escala interna: card frontal ~80% no celular, ~46% no desktop */}
         <div className="aspect-[9/8] w-full overflow-hidden sm:aspect-[4/3] sm:rounded-[18px] sm:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] md:aspect-[7/5] lg:aspect-[2/1]">

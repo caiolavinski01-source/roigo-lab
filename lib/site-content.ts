@@ -7,13 +7,13 @@ export type NavItem = {
 
 /** Ordem por prioridade de conversão (não segue a ordem das dobras). */
 export const navigation: NavItem[] = [
-  { label: "Serviços", href: "#servicos" },
-  { label: "Diferenciais", href: "#diferenciais" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Portfólio", href: "#portfolio" },
+  { label: "Serviços", href: "/#servicos" },
+  { label: "Diferenciais", href: "/#diferenciais" },
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Portfólio", href: "/#portfolio" },
 ]
 
-export const contactCta: NavItem = { label: "Entrar em contato", href: "#contato" }
+export const contactCta: NavItem = { label: "Entrar em contato", href: "/#contato" }
 
 export const hero = {
   titleLead: "Assessoria em",
@@ -119,6 +119,26 @@ export const processSteps = [
   },
 ] as const
 
+// Prova social: preencher apenas com depoimentos e resultados reais e
+// autorizados. Com as listas vazias, a seção não aparece no site.
+export type Testimonial = {
+  quote: string
+  name: string
+  role?: string
+  company?: string
+}
+
+export type CaseStudy = {
+  client: string
+  challenge: string
+  solution: string
+  results: string[]
+  href?: string
+}
+
+export const testimonials: Testimonial[] = []
+export const caseStudies: CaseStudy[] = []
+
 export const differentials = {
   title: "Cada empresa tem seus desafios.",
   accent: "Nossa estratégia começa entendendo os seus.",
@@ -190,10 +210,11 @@ export const faq = [
 
 /** Âncoras de todas as dobras, usadas no rodapé. */
 export const sectionLinks: NavItem[] = [
-  { label: "Início", href: "#inicio" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Projetos", href: "#portfolio" },
-  { label: "Como trabalhamos", href: "#sobre" },
-  { label: "Estratégia conectada", href: "#estrategia" },
-  { label: "Dúvidas", href: "#duvidas" },
+  { label: "Início", href: "/#inicio" },
+  { label: "Serviços", href: "/#servicos" },
+  { label: "Projetos", href: "/#portfolio" },
+  { label: "Como trabalhamos", href: "/#sobre" },
+  { label: "Diferenciais", href: "/#diferenciais" },
+  { label: "Estratégia conectada", href: "/#estrategia" },
+  { label: "Dúvidas", href: "/#duvidas" },
 ]

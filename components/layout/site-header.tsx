@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
 import { Popover } from "@base-ui/react/popover"
 
 import { RoigoLogo } from "@/components/brand/roigo-logo"
@@ -31,13 +32,13 @@ export function SiteHeader() {
         ref={capsuleRef}
         className="pointer-events-auto flex w-full max-w-[520px] items-center gap-1.5 rounded-full border border-white/10 bg-[rgb(10_6_12/0.62)] p-1.5 shadow-[0_12px_40px_-14px_#000,inset_0_1px_0_rgb(255_255_255/0.04)] backdrop-blur-[14px] md:w-auto md:max-w-none md:p-2"
       >
-        <a
-          href="#inicio"
+        <Link
+          href="/#inicio"
           aria-label="RoiGo, voltar ao início"
           className="flex items-center rounded-full py-2 pr-2 pl-2.5 md:pr-3.5 md:pl-3"
         >
           <RoigoLogo priority className="h-[18px] md:h-5" />
-        </a>
+        </Link>
 
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-0.5">

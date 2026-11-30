@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google"
 
 import "./globals.css"
+import { Analytics } from "@/components/analytics/analytics"
 import { MotionProvider } from "@/components/motion/motion-provider"
 import { ThemeProvider } from "@/components/theme-provider"
+import { isIndexable, siteDescription, siteName, siteTagline, siteTitle, siteUrl } from "@/lib/site"
 
 const fontSans = Inter({
   subsets: ["latin"],
@@ -25,16 +27,25 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "RoiGo | Assessoria em Marketing",
-  description:
-    "RoiGo, assessoria em marketing: tráfego pago, sites e landing pages e processos comerciais para empresas que querem crescer.",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteTitle, template: `%s | ${siteName}` },
+  description: siteDescription,
+  applicationName: siteName,
+  alternates: { canonical: "/" },
+  robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "RoiGo",
-    title: "RoiGo | Assessoria em Marketing",
-    description:
-      "Marketing, tecnologia e processos comerciais para empresas que querem crescer.",
+    url: "/",
+    siteName,
+    title: siteTitle,
+    description: siteTagline,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteTagline,
   },
 }
 
@@ -59,6 +70,7 @@ export default function RootLayout({
         <ThemeProvider forcedTheme="dark">
           <MotionProvider>{children}</MotionProvider>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )

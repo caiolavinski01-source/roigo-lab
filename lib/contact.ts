@@ -8,6 +8,7 @@ const WHATSAPP_MESSAGE =
 export const contact = {
   whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
   whatsappDisplay: "+55 (12) 99152-9383",
+  whatsappE164: `+${WHATSAPP_NUMBER}`,
   instagramUrl: "https://www.instagram.com/roigo_marketing/",
   instagramHandle: "@roigo_marketing",
 } as const

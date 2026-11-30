@@ -8,7 +8,7 @@ type Item = { q: string; a: string }
 /** Accordion do FAQ (Base UI): uma pergunta aberta por vez, altura animada. */
 export function FaqAccordion({ items }: { items: readonly Item[] }) {
   return (
-    <Accordion.Root multiple={false} className="border-t border-white/[0.08]">
+    <Accordion.Root multiple={false} hiddenUntilFound className="border-t border-white/[0.08]">
       {items.map((item, k) => (
         <Accordion.Item
           key={item.q}

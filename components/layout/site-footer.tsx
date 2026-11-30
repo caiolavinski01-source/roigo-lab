@@ -1,5 +1,8 @@
+import Link from "next/link"
+
 import { RoigoLogo } from "@/components/brand/roigo-logo"
 import { contact } from "@/lib/contact"
+import { privacyPath } from "@/lib/site"
 import { sectionLinks, services } from "@/lib/site-content"
 
 function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -53,9 +56,9 @@ export function SiteFooter() {
       />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-16 pb-10 sm:px-8 md:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_repeat(3,minmax(0,2fr))] lg:gap-10 lg:pt-20">
         <div className="max-w-xs">
-          <a href="#inicio" aria-label="RoiGo, voltar ao início" className="inline-block">
+          <Link href="/#inicio" aria-label="RoiGo, voltar ao início" className="inline-block">
             <RoigoLogo className="h-6" />
-          </a>
+          </Link>
           <p className="mt-5 text-sm leading-relaxed text-white/55">
             Estratégia, tecnologia e performance para empresas que querem
             crescer.
@@ -84,15 +87,15 @@ export function SiteFooter() {
         <Column title="Serviços">
           {services.map((s) => (
             <li key={s.id}>
-              <a href={`#servico-${s.id}`} className={linkClass}>
+              <a href={`/#servico-${s.id}`} className={linkClass}>
                 {s.label}
               </a>
             </li>
           ))}
           <li>
-            <a href="#portfolio" className={linkClass}>
+            <Link href="/#portfolio" className={linkClass}>
               Projetos
-            </a>
+            </Link>
           </li>
         </Column>
 
@@ -105,7 +108,7 @@ export function SiteFooter() {
               className={linkClass}
             >
               WhatsApp
-              <span className="mt-1 block text-xs text-white/40 tabular-nums">
+              <span className="mt-1 block text-xs text-white/60 tabular-nums">
                 {contact.whatsappDisplay}
               </span>
               <span className="sr-only">(abre em nova aba)</span>
@@ -119,7 +122,7 @@ export function SiteFooter() {
               className={linkClass}
             >
               Instagram
-              <span className="mt-1 block text-xs text-white/40">
+              <span className="mt-1 block text-xs text-white/60">
                 {contact.instagramHandle}
               </span>
               <span className="sr-only">(abre em nova aba)</span>
@@ -129,10 +132,15 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="border-t border-white/[0.06] py-6 text-xs text-white/40">
-          © {year} <span translate="no">RoiGo</span>. Todos os direitos
-          reservados.
-        </p>
+        <div className="flex flex-col gap-3 border-t border-white/[0.06] py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} <span translate="no">RoiGo</span>. Todos os direitos
+            reservados.
+          </p>
+          <a href={privacyPath} className="transition-colors duration-200 hover:text-white">
+            Política de privacidade
+          </a>
+        </div>
       </div>
     </footer>
   )
